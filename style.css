@@ -1,0 +1,469 @@
+:root {
+  --color-brand--1: #ffb545;
+  --color-brand--2: #00c46a;
+
+  --color-dark--1: #2d3439;
+  --color-dark--2: #42484d;
+  --color-light--1: #aaa;
+  --color-light--2: #ececec;
+  --color-light--3: rgb(214, 222, 224);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: inherit;
+}
+
+html {
+  font-size: 62.5%;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Manrope', sans-serif;
+  color: var(--color-light--2);
+  font-weight: 400;
+  line-height: 1.6;
+  height: 100vh;
+  overscroll-behavior-y: none;
+
+  background-color: #fff;
+  padding: 2.5rem;
+
+  display: flex;
+}
+
+/* GENERAL */
+a:link,
+a:visited {
+  color: var(--color-brand--1);
+}
+
+/* SIDEBAR */
+.sidebar {
+  flex-basis: 50rem;
+  background-color: var(--color-dark--1);
+  padding: 3rem 5rem 4rem 5rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.logo {
+  height: 5.2rem;
+  align-self: center;
+  margin-bottom: 4rem;
+}
+
+.workouts {
+  list-style: none;
+  height: 77vh;
+  overflow-y: scroll;
+  overflow-x: hidden;
+}
+
+.workouts::-webkit-scrollbar {
+  width: 0;
+}
+
+.workout {
+  background-color: var(--color-dark--2);
+  border-radius: 5px;
+  padding: 1.5rem 2.25rem;
+  margin-bottom: 1.75rem;
+  cursor: pointer;
+  position: relative;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 0.75rem 1.5rem;
+}
+.workout--running {
+  border-left: 5px solid var(--color-brand--2);
+}
+.workout--cycling {
+  border-left: 5px solid var(--color-brand--1);
+}
+
+.workout__title {
+  font-size: 1.7rem;
+  font-weight: 600;
+  grid-column: 1 / -1;
+}
+
+.workout__details {
+  display: flex;
+  align-items: baseline;
+}
+
+.workout__icon {
+  font-size: 1.8rem;
+  margin-right: 0.2rem;
+  height: 0.28rem;
+}
+
+.workout__value {
+  font-size: 1.5rem;
+  margin-right: 0.5rem;
+}
+
+.workout__unit {
+  font-size: 1.1rem;
+  color: var(--color-light--1);
+  text-transform: uppercase;
+  font-weight: 800;
+}
+
+.form {
+  background-color: var(--color-dark--2);
+  border-radius: 5px;
+  padding: 1.5rem 2.75rem;
+  margin-bottom: 1.75rem;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem 2.5rem;
+
+  /* Match height and activity boxes */
+  height: 9.25rem;
+  transition:
+    all 0.5s,
+    transform 1ms;
+}
+
+.form.hidden {
+  transform: translateY(-30rem);
+  height: 0;
+  padding: 0 2.25rem;
+  margin-bottom: 0;
+  opacity: 0;
+}
+
+.form__row {
+  display: flex;
+  align-items: center;
+}
+
+.form__row--hidden {
+  display: none;
+}
+
+.form__label {
+  flex: 0 0 50%;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.form__input {
+  width: 100%;
+  padding: 0.3rem 1.1rem;
+  font-family: inherit;
+  font-size: 1.4rem;
+  border: none;
+  border-radius: 3px;
+  background-color: var(--color-light--3);
+  transition: all 0.2s;
+}
+
+.form__input:focus {
+  outline: none;
+  background-color: #fff;
+}
+
+.form__btn {
+  display: none;
+}
+
+.copyright {
+  margin-top: auto;
+  font-size: 1.3rem;
+  text-align: center;
+  color: var(--color-light--1);
+}
+
+.twitter-link:link,
+.twitter-link:visited {
+  color: var(--color-light--1);
+  transition: all 0.2s;
+}
+
+.twitter-link:hover,
+.twitter-link:active {
+  color: var(--color-light--2);
+}
+
+/* MAP */
+#map {
+  flex: 1;
+  height: 100%;
+  background-color: var(--color-light--1);
+}
+
+/* Popup width is defined in JS using options */
+.leaflet-popup .leaflet-popup-content-wrapper {
+  background-color: var(--color-dark--1);
+  color: var(--color-light--2);
+  border-radius: 5px;
+  padding-right: 0.6rem;
+}
+
+.leaflet-popup .leaflet-popup-content {
+  font-size: 1.5rem;
+}
+
+.leaflet-popup .leaflet-popup-tip {
+  background-color: var(--color-dark--1);
+}
+
+.running-popup .leaflet-popup-content-wrapper {
+  border-left: 5px solid var(--color-brand--2);
+  margin-left: 6px;
+  padding: 2px, 6px;
+}
+.cycling-popup .leaflet-popup-content-wrapper {
+  border-left: 5px solid var(--color-brand--1);
+}
+
+.workout__btn--edit {
+  position: absolute;
+  top: 1.2rem;
+  right: 1.4rem;
+  padding: 0.35rem 0.85rem;
+  font-family: inherit;
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #ececec;
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 6px;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.15s ease;
+}
+
+.workout__btn--edit:hover {
+  background-color: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.3);
+  transform: translateY(-1px);
+}
+
+.workout__btn--edit:active {
+  transform: translateY(0);
+}
+
+.popup__btn {
+  margin-left: 0.8rem;
+  padding: 0.2rem 0.6rem;
+  font-family: inherit;
+  font-size: 1.1rem;
+  color: var(--color-light--2);
+  background-color: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+  cursor: pointer;
+}
+.workout__btn--delete {
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  font-size: 1.8rem;
+  line-height: 1;
+  color: inherit;
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+.workout__btn--delete:hover {
+  color: #ff5252;
+  background-color: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.3);
+  transform: translateY(-1px);
+}
+.sort-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 1.4rem;
+}
+.sort-lable {
+  font-size: 1.3rem;
+  color: #aaa;
+  white-space: nowrap;
+}
+.sort-select {
+  flex: 1;
+  padding: 0.5rem 0.9rem;
+  border-radius: 5px;
+  border: 1px solid #42484d;
+  background-color: #2d3439;
+  color: #ececec;
+  font-family: inherit;
+  font-size: 1.3rem;
+  cursor: pointer;
+}
+.sort-select:focus {
+  outline: none;
+  border-color: #00c46a;
+}
+.sort-dir-btn {
+  width: 3.2rem;
+  height: 3.2rem;
+  border-radius: 5px;
+  border: 1px solid #42484d;
+  color: #ececec;
+  font-size: 1.5rem;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.sort-dir-btn:hover {
+  background-color: #00c46a;
+  color: #00c46a;
+}
+.sidebar__actions {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  margin-bottom: 1.6rem;
+}
+
+.btn {
+  padding: 0.6rem 1.2rem;
+  border: none;
+  border-radius: 5px;
+  font-family: inherit;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #fff;
+  cursor: pointer;
+  transition:
+    opacity 0.2 ease,
+    background-color 0.2 ease,
+    transform 0.15s ease;
+}
+
+.btn--show-all,
+.btn--save-shape {
+  background-color: var(--color-brand--2, #00c46a);
+}
+
+.btn--delete-all,
+.btn--cancel-shape {
+  background-color: #d63031;
+}
+.btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+}
+
+.btn--delete-all:hover {
+  background-color: rgba(235, 87, 87, 0.24);
+  border-color: rgba(235, 87, 87, 0.75);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.btn--shape {
+  background-color: #2563eb;
+  color: #fff;
+}
+
+.btn--shape:hover {
+  background-color: #1d4ed8;
+}
+
+.btn--shape.btn--active,
+.btn--shape[data-mode='draw'] {
+  background-color: #f59e0b;
+  color: #111827;
+}
+
+.cookie--message {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 9999;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  width: min(440px, calc(100vw - 48px));
+  padding: 18px, 22px;
+  border-radius: 14px;
+
+  background-color: #2d3439;
+  color: #ececec;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+
+  border-left: 5px solid #00c46a;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+
+  opacity: 0;
+  transform: translateY(-14px);
+  transition:
+    opacity 0 0.25 ease,
+    transform 0.25s ease;
+}
+
+.cookie--message--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.cookie--message.cookie--message--error {
+  border-left: 6px solid #ff4d57;
+  background-color: #2b191c;
+  color: #fff5f5;
+}
+
+.cookie--message.cookie--message--success {
+  border-left: #00c46a;
+  background-color: #1a2e25;
+  color: #fff5f5;
+}
+
+.cookie--message--btn {
+  flex-shrink: 0;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  background-color: rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+
+.cookie--message--btn:hover {
+  background-color: rgba(255, 255, 255, 0.24);
+}
+.cookie--message--btn:active {
+  transform: scale(0.96);
+}
+
+.cookie--message__text {
+  flex: 1;
+  text-align: center;
+}
+
+.workout__location {
+  font-size: 1.2rem;
+  font-weight: 400;
+  opacity: 0.75;
+}
